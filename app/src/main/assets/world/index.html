@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05080d" />
+    <meta
+      name="description"
+      content="Aurora3D — 零依赖 WebGL2 实时 3D 引擎演示，包含 PBR、阴影、HDR 泛光与程序化场景。"
+    />
+    <title>Aurora3D — WebGL2 Engine</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%236df5d4'/%3E%3Cstop offset='1' stop-color='%23ffb27a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%23070d13'/%3E%3Cpath d='M16 5l9 11-9 11L7 16z' fill='none' stroke='url(%23g)' stroke-width='1.7'/%3E%3Cpath d='M16 11l4.5 5L16 21l-4.5-5z' fill='url(%23g)'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="viewport" aria-label="Aurora3D 实时 WebGL2 场景"></canvas>
+      <div class="screen-shade" aria-hidden="true"></div>
+
+      <header class="brand hud">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="brand-gradient" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#6df5d4" />
+              <stop offset="1" stop-color="#ffb27a" />
+            </linearGradient>
+          </defs>
+          <path d="M16 3.5 28 16 16 28.5 4 16Z" fill="none" stroke="url(#brand-gradient)" stroke-width="1.1" />
+          <path d="m16 9.5 6.2 6.5-6.2 6.5-6.2-6.5Z" fill="none" stroke="url(#brand-gradient)" stroke-width="1.1" opacity=".55" />
+          <circle cx="16" cy="16" r="1.4" fill="#6df5d4" />
+        </svg>
+        <div class="brand-text">
+          <p class="brand-name">AURORA<span>3D</span></p>
+          <p class="brand-kicker">WebGL2 Engine</p>
+        </div>
+      </header>
+
+      <aside class="stats hud-panel hud" aria-label="实时渲染统计">
+        <div class="panel-head">
+          <span>Render stats</span>
+          <span class="live"><i></i>Live</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat">
+            <span>FPS</span>
+            <strong id="stat-fps">—</strong>
+          </div>
+          <div class="stat">
+            <span>Frame</span>
+            <strong><span id="stat-ms">—</span><small>ms</small></strong>
+          </div>
+          <div class="stat">
+            <span>Draws</span>
+            <strong id="stat-draws">—</strong>
+          </div>
+          <div class="stat">
+            <span>Triangles</span>
+            <strong id="stat-tris">—</strong>
+          </div>
+        </div>
+        <div class="panel-foot">
+          <span id="render-res">—</span>
+          <span>HDR · PBR</span>
+        </div>
+      </aside>
+
+      <section class="scene-copy hud" aria-label="场景信息">
+        <p class="kicker"><span>Scene 01</span><i></i><span>Realtime</span></p>
+        <h1>Floating<br />Foundry</h1>
+        <p class="lede">实时 PBR 金属 · 2048² 定向阴影 · HDR 泛光</p>
+      </section>
+
+      <div class="hints hud" aria-hidden="true">
+        <span><kbd>拖拽</kbd> 旋转</span>
+        <span><kbd>滚轮</kbd> 缩放</span>
+        <span><kbd>右键</kbd> 平移</span>
+        <span><kbd>Space</kbd> 暂停</span>
+      </div>
+
+      <nav class="controls-panel hud" aria-label="演示控制">
+        <button class="ctl is-active" type="button" data-action="rotate" aria-pressed="true" title="自动旋转 (A)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 11a8 8 0 1 0-2.34 5.66" />
+            <path d="M20 4v7h-7" />
+          </svg>
+          <span>旋转</span>
+        </button>
+        <button class="ctl is-active" type="button" data-action="shadows" aria-pressed="true" title="阴影开关 (S)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.4" />
+            <path d="M12 2v2M4.9 4.9l1.4 1.4M2 12h2M20 12h2M17.7 6.3l1.4-1.4" />
+            <path d="M6 21h12M8 17.5h8" opacity=".5" />
+          </svg>
+          <span>阴影</span>
+        </button>
+        <button class="ctl is-active" type="button" data-action="bloom" aria-pressed="true" title="泛光开关 (B)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" />
+          </svg>
+          <span>泛光</span>
+        </button>
+        <button class="ctl" type="button" data-action="pause" aria-pressed="false" title="暂停动画 (Space)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 6v12M15 6v12" />
+          </svg>
+          <span>暂停</span>
+        </button>
+        <button class="ctl" type="button" data-action="reset" title="重置视角 (R)">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9V4h5M20 15v5h-5" />
+            <path d="M5.6 14a7 7 0 0 0 12 3.5M18.4 10A7 7 0 0 0 6.4 6.5" opacity=".55" />
+          </svg>
+          <span>重置</span>
+        </button>
+        <a class="ctl" href="./world.html" title="世界地图与事件可视化">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.2" />
+            <path d="M3.8 12h16.4M12 3.8c2.5 2.3 3.8 5 3.8 8.2s-1.3 5.9-3.8 8.2c-2.5-2.3-3.8-5-3.8-8.2S9.5 6.1 12 3.8Z" />
+          </svg>
+          <span>地图</span>
+        </a>
+      </nav>
+
+      <div class="loading" id="loading">
+        <div class="loader-inner">
+          <div class="loader-mark">
+            <span></span><span></span>
+          </div>
+          <p class="loader-name">AURORA<span>3D</span></p>
+          <div class="loader-track"><i></i></div>
+          <p class="loader-copy">正在点亮场景…</p>
+        </div>
+      </div>
+
+      <div class="error-panel" id="error-panel" hidden>
+        <p class="kicker"><span>Renderer</span><i></i><span>Error</span></p>
+        <h2>启动失败</h2>
+        <p id="error-message">当前环境无法创建 WebGL2 上下文。</p>
+        <p class="error-hint">请使用最新版 Chrome / Edge / Firefox / Safari，并确认硬件加速已开启。</p>
+      </div>
+
+      <noscript>
+        <div class="noscript">此演示需要启用 JavaScript。</div>
+      </noscript>
+    </main>
+
+    <script type="module" src="./src/demo/main.js"></script>
+  </body>
+</html>

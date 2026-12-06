@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="nav_tabs">
+        <item>@string/tab_home</item>
+        <item>@string/tab_library</item>
+        <item>@string/tab_quality</item>
+        <item>@string/tab_settings</item>
+    </string-array>
+</resources>

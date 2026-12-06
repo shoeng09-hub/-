@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05080d" />
+    <meta
+      name="description"
+      content="Aurora3D AI 世界载入器：用外部 JSON 驱动地形、事件点与相机飞行。"
+    />
+    <title>AI World Loader — Aurora3D</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./world.css" />
+    <script>
+      (function () {
+        if (typeof Element === 'undefined') return;
+        if (!Element.prototype.replaceChildren) {
+          Element.prototype.replaceChildren = function () {
+            while (this.firstChild) this.removeChild(this.firstChild);
+            for (var i = 0; i < arguments.length; i++) this.appendChild(arguments[i]);
+          };
+        }
+        if (!Element.prototype.append) {
+          Element.prototype.append = function () {
+            for (var i = 0; i < arguments.length; i++) {
+              var node = arguments[i];
+              this.appendChild(typeof node === 'string' ? document.createTextNode(node) : node);
+            }
+          };
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="viewport" aria-label="Aurora3D AI 世界场景"></canvas>
+      <div class="screen-shade" aria-hidden="true"></div>
+      <div class="world-labels" id="world-labels" aria-hidden="true"></div>
+
+      <section class="world-story hud" id="world-story" aria-label="世界剧情">
+        <p class="world-story-kicker"><span>Story</span><i></i><span id="world-story-sync">尚未标注章节</span></p>
+        <h2 id="world-story-title">AI 世界</h2>
+        <p id="world-story-text">正在读取世界剧情…</p>
+      </section>
+
+      <header class="brand hud">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="brand-gradient" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#6df5d4" />
+              <stop offset="1" stop-color="#ffb27a" />
+            </linearGradient>
+          </defs>
+          <path d="M16 3.5 28 16 16 28.5 4 16Z" fill="none" stroke="url(#brand-gradient)" stroke-width="1.1" />
+          <path d="m16 9.5 6.2 6.5-6.2 6.5-6.2-6.5Z" fill="none" stroke="url(#brand-gradient)" stroke-width="1.1" opacity=".55" />
+          <circle cx="16" cy="16" r="1.4" fill="#6df5d4" />
+        </svg>
+        <div class="brand-text">
+          <p class="brand-name">AI<span>WORLD</span></p>
+          <p class="brand-kicker">JSON → Terrain → Events → Camera</p>
+        </div>
+      </header>
+
+      <aside class="world-panel hud" aria-label="AI 世界信息">
+        <span class="world-collapsed-label">AI 世界</span>
+        <button class="world-collapse" id="world-collapse" type="button" aria-label="收起面板" aria-expanded="true">⌃</button>
+        <div class="world-loader-content" id="world-panel-content"></div>
+        <div class="world-panel-actions">
+          <button class="world-action" id="world-reset" type="button">重置视角</button>
+          <a class="world-action is-ghost" href="./world.html">时间轴版</a>
+          <a class="world-action is-ghost" href="./index.html">引擎演示</a>
+        </div>
+      </aside>
+
+      <div class="world-hint hud" aria-hidden="true">
+        <span><kbd>拖动</kbd> 旋转</span>
+        <span><kbd>滚轮</kbd> 缩放</span>
+        <span><kbd>点击事件</kbd> 相机飞行</span>
+      </div>
+
+      <div class="loading" id="loading">
+        <div class="loader-inner">
+          <div class="loader-mark">
+            <span></span><span></span>
+          </div>
+          <p class="loader-name">AI<span>WORLD</span></p>
+          <div class="loader-track"><i></i></div>
+          <p class="loader-copy">正在读取 AI 世界 JSON…</p>
+        </div>
+      </div>
+
+      <div class="error-panel" id="error-panel" hidden>
+        <p class="kicker"><span>World</span><i></i><span>Loader</span></p>
+        <h2>世界载入失败</h2>
+        <p id="error-message">无法读取 AI 世界 JSON。</p>
+        <p class="error-hint">请通过本地 HTTP 服务器打开，并确认 JSON 路径正确。</p>
+        <p><button type="button" onclick="location.reload()" class="world-action" style="pointer-events:auto">重新载入</button></p>
+      </div>
+
+      <noscript>
+        <div class="noscript">此演示需要启用 JavaScript。</div>
+      </noscript>
+    </main>
+
+    <script type="module" src="./src/world/worldLoaderMain.js"></script>
+  </body>
+</html>

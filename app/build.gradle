@@ -1,0 +1,69 @@
+plugins {
+    id("com.android.application")
+}
+
+// 发布签名：优先读取 keystore.properties（已加入 .gitignore，勿提交）。
+// 缺少该文件时自动回退到 debug 签名，保证任何机器上 `./gradlew assembleRelease`
+// 都能直接产出「可安装」的 APK，不会再出现 app-release-unsigned.apk 装不上的问题。
+def keystorePropsFile = rootProject.file("keystore.properties")
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+
+android {
+    namespace = "com.novelcraft.writer"
+    compileSdk = 35
+
+    defaultConfig {
+        applicationId = "com.qingnian.wenshu"
+        minSdk = 24
+        targetSdk = 35
+        versionCode = 384
+        versionName = "3.6.24"
+    }
+
+    signingConfigs {
+        if (keystoreProps.containsKey("storeFile")) {
+            release {
+                storeFile = rootProject.file(keystoreProps["storeFile"])
+                storePassword = keystoreProps["storePassword"]
+                keyAlias = keystoreProps["keyAlias"]
+                keyPassword = keystoreProps["keyPassword"] ?: keystoreProps["storePassword"]
+                // 同时启用 v1+v2：v1 保证 Android 7.0 以下也能装，v2/v3 覆盖新系统。
+                enableV1Signing = true
+                enableV2Signing = true
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig = keystoreProps.containsKey("storeFile")
+                    ? signingConfigs.release
+                    : signingConfigs.debug
+        }
+        debug {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.12.0'
+    implementation 'androidx.fragment:fragment:1.7.1'
+    implementation 'androidx.viewpager2:viewpager2:1.1.0'
+    implementation 'com.google.zxing:core:3.5.3'
+    implementation 'com.journeyapps:zxing-android-embedded:4.3.0'
+    // 液态玻璃（Android View 体系）：SDF 折射 / 色散 / 模糊，API 24+。
+    // v2.0.11-patched：修复按钮文字被裁切、Dock 文字对齐，新增 LiquidGlassSlider 玻璃滑块
+    implementation files('libs/liquidglass-patched.aar')
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.0.21'
+}

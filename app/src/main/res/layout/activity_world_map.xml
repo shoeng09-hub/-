@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#04070B">
+
+    <WebView
+        android:id="@+id/worldWebView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#04070B"
+        android:overScrollMode="never"
+        android:scrollbars="none" />
+
+    <Button
+        android:id="@+id/btnWorldBack"
+        android:layout_width="wrap_content"
+        android:layout_height="38dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="14dp"
+        android:layout_marginRight="14dp"
+        android:background="@drawable/bg_api_btn"
+        android:elevation="8dp"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:paddingLeft="14dp"
+        android:paddingRight="14dp"
+        android:text="@string/btn_back"
+        android:textColor="#F5F5F5"
+        android:textSize="12sp" />
+</FrameLayout>

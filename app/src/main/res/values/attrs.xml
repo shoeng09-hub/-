@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- 液态玻璃 Drawable 可调参数 -->
+    <declare-styleable name="LiquidGlassDrawable">
+        <attr name="glassRadius" format="dimension" />
+        <attr name="glassTint" format="color" />
+        <attr name="glassTintAlpha" format="float" />
+        <attr name="glassStrokeColor" format="color" />
+        <attr name="glassStrokeWidth" format="dimension" />
+        <attr name="glassRefractionHeight" format="dimension" />
+        <attr name="glassRefractionAmount" format="dimension" />
+        <attr name="glassHighlight" format="float" />
+        <attr name="glassSheen" format="float" />
+        <attr name="glassChromatic" format="boolean" />
+        <attr name="glassPadding" format="dimension" />
+    </declare-styleable>
+
+</resources>

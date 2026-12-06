@@ -1,0 +1,493 @@
+<resources>
+    <string name="app_name">Youth Wen Shu</string>
+    <string name="subtitle">Youth Responsibility · Cultural Confidence · Innovation</string>
+
+    <!-- Main screen -->
+    <string name="label_title">Title / Theme</string>
+    <string name="hint_title">Enter the novel title or story theme</string>
+    <string name="label_hero">Protagonist name</string>
+    <string name="hint_hero">If set, the outline and text will always use this name; leave blank to let AI choose</string>
+    <string name="label_main_content">Main content / Synopsis</string>
+    <string name="hint_main_content">Briefly describe the background, main plot and key settings; AI will follow it (optional)</string>
+    <string name="label_genre">Genre</string>
+    <string name="label_style">Writing style</string>
+    <string name="hint_style">e.g. light-hearted / passionate / suspenseful / delicate (optional)</string>
+    <string name="label_chapter_len">Words per chapter</string>
+    <string name="label_chapter_title">Chapter title</string>
+    <string name="hint_chapter_title">Leave blank to let AI name it (applies to continuation)</string>
+    <string name="label_total_chapters">Planned chapters</string>
+    <string name="hint_total_chapters">Optional; a number lets AI plan and finish naturally, e.g. 20</string>
+
+    <string name="btn_start">Start writing</string>
+    <string name="btn_continue">Continue next chapter</string>
+    <string name="btn_batch">Auto serialize</string>
+    <string name="btn_outline">AI outline</string>
+    <string name="btn_review">AI quality review</string>
+    <string name="btn_review_start">Start review</string>
+    <string name="review_auto_revise">Auto-revise after review (off by default)</string>
+    <string name="auto_revise_done">Auto-revision done, %1$d chapter(s) revised</string>
+    <string name="auto_revise_failed">Auto-revision interrupted: %1$s</string>
+    <string name="auto_revise_working">Auto-revising per review (%1$d/%2$d)…</string>
+    <string name="btn_select_all">Select all</string>
+    <string name="select_chapter_hint">Select chapters to review (multi-select)</string>
+    <string name="select_none">Please select at least one chapter</string>
+    <string name="review_title">AI quality review</string>
+    <string name="outline_title">AI outline · Planning</string>
+    <string name="world_map_title">World Map</string>
+    <string name="world_map_entry">Open world map · event visualization →</string>
+    <string name="world_map_entry_chapter">Open world map · synced through chapter %1$d →</string>
+    <string name="world_map_update">Update world map · story reached chapter %1$d →</string>
+    <string name="world_map_generate">Auto-generate world terrain →</string>
+    <string name="world_map_generating">AI is generating world terrain from the story…</string>
+    <string name="world_map_updating">New chapters found. Syncing world terrain…</string>
+    <string name="world_map_updated">World map synced through chapter %1$d</string>
+    <string name="world_map_regenerate">Regenerate</string>
+    <string name="world_map_regenerate_title">Regenerate world map</string>
+    <string name="world_map_regenerate_confirm">The original terrain will be kept. Places and events will be rebuilt from the current story and replace the current event markers. Continue?</string>
+    <string name="world_map_regenerating">AI is rebuilding places and events…</string>
+    <string name="world_map_regenerated">World map events regenerated (terrain unchanged)</string>
+    <string name="world_map_generate_failed">World terrain generation failed: %1$s</string>
+    <string name="world_map_open_failed">Failed to open world map: %1$s</string>
+    <string name="world_map_empty">World terrain data is empty. Please generate again.</string>
+    <string name="outline_hint">Edit / view outline…</string>
+    <string name="btn_save_outline">Save outline</string>
+    <string name="btn_outline_regen">Regenerate</string>
+    <string name="btn_compare">Check coverage</string>
+    <string name="outline_saved">Outline saved (written chapters untouched)</string>
+    <string name="outline_empty">Please generate or edit an outline first</string>
+    <string name="btn_delete_outline">Delete outline</string>
+    <string name="delete_outline_confirm">Delete the outline? Written chapters are unaffected; you can regenerate later.</string>
+    <string name="outline_deleted">Outline deleted</string>
+    <string name="review_empty">Nothing generated yet; write a chapter first</string>
+    <string name="toast_reviewing">AI is reviewing…</string>
+    <string name="toast_outlining">AI is planning the outline…</string>
+    <string name="btn_save">Export TXT</string>
+    <string name="btn_copy">Copy</string>
+    <string name="btn_share">Share</string>
+    <string name="btn_clear">Clear</string>
+
+    <string name="word_count">Words: %d</string>
+    <string name="novel_empty">Tap “Start writing” and AI will begin from chapter one.</string>
+    <string name="paragraph_generating">AI is thinking, please wait…</string>
+    <string name="storage_denied">Storage permission denied, cannot save</string>
+
+    <string name="progress_waiting">Ready</string>
+    <string name="btn_stop">Stop</string>
+    <string name="toast_stopped">Stopped</string>
+    <string name="progress_generating">AI is writing (%1$s)…</string>
+    <string name="progress_done">Chapter done</string>
+    <string name="progress_failed">Failed: %s</string>
+
+    <!-- Validation / hints -->
+    <string name="error_title_empty">Please enter a title or theme</string>
+    <string name="error_api_key">No API key configured. Please set one first.</string>
+    <string name="nothing_to_save">Nothing to save yet</string>
+    <string name="saved_to">Exported to Downloads</string>
+    <string name="export_toast">Exported: %s</string>
+    <string name="saved_error">Save failed: %s</string>
+    <string name="copied">Copied to clipboard</string>
+    <string name="nothing_to_copy">Nothing to copy</string>
+    <string name="share_empty">Nothing to share</string>
+    <string name="clear_confirm">Clear all generated content?</string>
+
+    <string name="chapter_prefix">Chapter %d</string>
+
+    <!-- Settings -->
+    <string name="settings_title">API Settings</string>
+    <string name="settings_api_base_url">API Base URL</string>
+    <string name="settings_provider">Provider</string>
+    <string name="settings_section_pref">Writing preferences</string>
+    <string name="settings_default_auto_revise">Auto-revise after review</string>
+    <string name="settings_default_auto_revise_hint">When enabled, the review page will check “Auto-revise after review” by default.</string>
+    <string name="settings_generate_music">Play background music while generating</string>
+    <string name="settings_generate_music_hint">Off by default. When enabled, Download/sucai/河北墨麒麟.mp3 loops while writing chapters; the first generation asks for audio read permission.</string>
+    <string name="music_permission_denied">Audio read permission denied; background music will not play</string>
+    <string name="music_file_missing">Background music file not found: Download/sucai/河北墨麒麟.mp3</string>
+    <string name="settings_section_data">Data</string>
+    <string name="btn_clear_cache">Clear cache</string>
+    <string name="btn_reset_prefs">Reset preferences</string>
+    <string name="cache_cleared">Cache cleared</string>
+    <string name="prefs_reset">Preferences reset</string>
+    <string name="reset_prefs_confirm">Reset writing preferences? Saved novels are not deleted.</string>
+    <string name="settings_section_about">About &amp; Support</string>
+    <string name="btn_support">Support the author ♥</string>
+    <string name="settings_section_vip">VIP Membership</string>
+    <string name="btn_open_vip">Open / Redeem VIP</string>
+    <string name="announcement_prefix">Notice: %1$s</string>
+    <string name="settings_section_theme">Appearance</string>
+    <string name="theme_dark">Dark (default)</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_custom">Custom</string>
+    <string name="theme_bg_label">Background color (hex)</string>
+    <string name="theme_bg_hint">e.g. #121212</string>
+    <string name="theme_text_label">Text color (hex)</string>
+    <string name="theme_text_hint">e.g. #F5F5F5</string>
+    <string name="btn_apply_theme">Apply colors</string>
+    <string name="theme_applied">Colors applied</string>
+    <string name="announcement_title">Announcement</string>
+    <string name="btn_check_vip">Check VIP status</string>
+    <string name="vip_check_active">VIP until %1$s</string>
+    <string name="vip_check_free">Not VIP (inactive or expired)</string>
+    <string name="vip_check_device">Device ID: %1$s</string>
+    <string name="vip_check_offline">Cannot reach server: %1$s\nCheck the server is running, the port is open, and the phone has internet.</string>
+    <string name="vip_checking">Querying server %1$s …</string>
+    <string name="btn_vip_entry">VIP · Open / Redeem</string>
+    <string name="vip_server_label">VIP server URL</string>
+    <string name="vip_server_hint">http://192.168.5.160:18081</string>
+    <string name="vip_open_page">Open recharge page</string>
+    <string name="vip_pay_title">VIP Recharge</string>
+    <string name="vip_pay_done">I\'m done</string>
+    <string name="vip_pay_load_failed">Page failed to load. Check server URL and network.</string>
+    <string name="vip_order_failed">Order failed: %1$s</string>
+    <string name="vip_pay_pending">Payment not detected yet. Finish paying then tap “I\'m done”.</string>
+    <string name="vip_network_error">Network error: %1$s</string>
+    <string name="vip_connecting">Connecting to server…</string>
+    <string name="btn_help">Help &amp; FAQ</string>
+    <string name="vip_title">VIP Membership</string>
+    <string name="vip_status_free">Current: Free user</string>
+    <string name="vip_status_active">Current: VIP (valid until %1$s)</string>
+    <string name="vip_price_line">4.9 / week　·　15.9 / month</string>
+    <string name="vip_plan_week">Weekly</string>
+    <string name="vip_plan_month">Monthly</string>
+    <string name="vip_plan_quarter">Quarterly</string>
+    <string name="vip_plan_year">Yearly</string>
+    <string name="vip_price_month">¥15.9</string>
+    <string name="vip_price_week">¥4.9</string>
+    <string name="vip_price_quarter">¥39.9</string>
+    <string name="vip_price_year">¥59.9</string>
+    <string name="vip_buy_month">Subscribe monthly (15.9 / month)</string>
+    <string name="vip_buy_week">Subscribe weekly (4.9 / 7 days)</string>
+    <string name="vip_server_pending">Payment &amp; server verification not connected yet; please redeem a code for now.</string>
+    <string name="vip_note">Payment and server verification are not connected yet; redeem a code for now.</string>
+    <string name="vip_redeem_label">Redeem code</string>
+    <string name="vip_code_hint">Enter redeem code</string>
+    <string name="vip_redeem">Redeem</string>
+    <string name="vip_code_empty">Please enter a code</string>
+    <string name="vip_redeem_ok">Redeemed! VIP unlocked.</string>
+    <string name="vip_redeem_fail">Invalid code</string>
+    <string name="vip_feature_locked">VIP-only feature. Unlock to use.</string>
+    <string name="vip_chapter_clamped">Free users are limited to 3000 words per chapter; adjusted.</string>
+    <string name="vip_deepseek_only">Free users can only use DeepSeek; VIP unlocks other providers.</string>
+    <string name="help_title">Beginner\'s Guide · FAQ</string>
+    <string name="help_faq">[Guide] FAQ\n\nQ1: How do I start writing?\nA: Tap “Start Writing” on the home page, fill in title/genre/style, then tap “Generate Outline”.\n\nQ2: What is the built-in demo quota?\nA: This competition demo includes limited free outline generations, usable without any setup. Once used up, add your own API Key in Settings to continue.\n\nQ3: How do I add an API Key?\nA: Go to Settings, pick a provider and enter its API Key, then tap “Test connection” until it shows success.\n\nQ4: Why does generation fail?\nA: 1) Check the API Key; 2) check your account balance; 3) check your network.\n\nQ5: Does it cost money?\nA: No. This is a free, non-profit youth innovation project with no paid features, made to help more students experience AI-assisted writing.</string>
+    <string name="label_context_summary">Context summary (recap)</string>
+    <string name="hint_context_summary">A recap used when continuing; generate with AI or edit manually (optional)</string>
+    <string name="use_context_summary">Enable context summary (prefer it when continuing)</string>
+    <string name="btn_gen_summary">AI generate summary</string>
+    <string name="summary_generating">AI is summarizing…</string>
+    <string name="summary_empty">Nothing to summarize yet; write a chapter first</string>
+    <string name="summary_done">Summary generated</string>
+    <string name="filter_title">Content warning</string>
+    <string name="filter_msg">Possible prohibited content (adult content/gambling/drugs only) detected: %1$s\n\nThis chapter was blocked and not saved. War, weapons, explosions and battle violence are no longer restricted. Please adjust and retry.</string>
+    <string name="api_key_needed_title">No API Key yet</string>
+    <string name="api_key_needed_msg">You need to configure an API Key first. Go to API Settings now?</string>
+    <string name="go_settings">Go to Settings</string>
+    <string name="about_version">Novel Master v%1$s\nAI novel writing · Smart review · Continuous production</string>
+    <string name="support_title">Support the author</string>
+    <string name="support_message">Thank you for your support!\nEvery story you create means a lot to the author.</string>
+    <string name="support_copy">Copy contact</string>
+    <string name="support_copied">Contact copied. Thank you!</string>
+    <string name="support_contact">Contact: support@novelcraft.app</string>
+    <string name="support_qr_desc">Author support QR code</string>
+    <string name="support_qr_hint">Scan the QR code to support the author. Thank you!</string>
+    <string name="settings_api_base_url_hint">https://api.deepseek.com</string>
+    <string name="settings_api_key">API Key</string>
+    <string name="settings_model">Model</string>
+    <string name="settings_model_custom_hint">Enter a custom model name, e.g. deepseek-reasoner</string>
+    <string name="model_custom">Custom…</string>
+    <string name="settings_note">API Key is stored only on this device and never uploaded.</string>
+    <string name="btn_save_settings">Save settings</string>
+    <string name="btn_test">Test connection</string>
+    <string name="settings_saved">Settings saved</string>
+    <string name="error_base_url_empty">Please enter API Base URL</string>
+    <string name="error_api_key_empty">Please enter API Key</string>
+    <string name="error_model_empty">Please enter a model name</string>
+    <string name="toast_testing">Testing connection…</string>
+    <string name="toast_success">Connected!</string>
+    <string name="toast_failed">Connection failed: %s</string>
+
+    <string name="genres">Fantasy|Urban|Sci-fi|Wuxia|Xianxia|Romance|Mystery|History|Game|Apocalypse|Campus|Light novel</string>
+    <string name="chapter_lengths">500|1000|1500|2000|3000|5000</string>
+    <string name="unit_zi">words</string>
+
+    <string name="btn_show">Show</string>
+    <string name="btn_hide">Hide</string>
+    <string name="btn_paste">Paste</string>
+    <string name="toast_pasted">Pasted API Key from clipboard</string>
+    <string name="toast_no_clipboard">No text to paste</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_ok">OK</string>
+    <string name="btn_close">Close</string>
+    <string name="dialog_error_title">Failed · Diagnostics</string>
+
+    <!-- Library -->
+    <string name="btn_sort">Sort</string>
+    <string name="chap_sort_done">Sorted by chapter number</string>
+    <string name="chapter_list_title">Chapters</string>
+    <string name="btn_chat">AI assistant</string>
+    <string name="card_current_novel">Current novel</string>
+    <string name="novel_untitled">Untitled</string>
+    <string name="novel_no_genre">No genre</string>
+    <string name="card_score_none">AI score: --</string>
+    <string name="card_score">AI score: %1$d/100</string>
+    <string name="card_chapters">Chapter %1$d%2$s</string>
+    <string name="card_total_suffix"> / %1$d</string>
+    <string name="btn_edit_novel">Edit novel info</string>
+    <string name="btn_continue_work">Continue writing</string>
+    <string name="workbench_title">AI Writing Workbench</string>
+    <string name="btn_creation_settings">Creation settings / New book ▾</string>
+    <string name="btn_creation_settings_hide">Hide creation settings ▴</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_library">Library</string>
+    <string name="tab_quality">Quality</string>
+    <string name="tab_settings">Settings</string>
+    <string name="chat_empty">No chapters yet. Start writing first.</string>
+    <string name="chat_first_hint">Give AI edit/continue/polish instructions; it will use this novel as context.</string>
+    <string name="btn_send">Send</string>
+    <string name="chat_sending">AI thinking…</string>
+    <string name="chat_pick">Chapter▾</string>
+    <string name="chat_pick_hint">Choose a chapter for AI to rewrite</string>
+    <string name="chat_rewrite_hint">Enter rewrite instructions for “%1$s”…</string>
+    <string name="chat_apply">✔ Apply rewrite (replace chapter)</string>
+    <string name="chat_apply_prompt">The rewritten chapter is above. Tap “Apply rewrite” to replace it.</string>
+    <string name="chat_applied">Replaced “%1$s” with the AI rewrite</string>
+    <string name="chat_apply_failed">Apply failed: save/open the book in Library first</string>
+    <string name="btn_library">My Library</string>
+    <string name="library_title">My Library</string>
+    <string name="chapter_content_title">Chapter</string>
+    <string name="library_empty">No works yet. Write a chapter and tap “Export TXT”.</string>
+    <string name="library_chapter_empty">This novel has no chapters yet.</string>
+    <string name="chapter_empty">No content in this chapter</string>
+    <string name="btn_back">Back</string>
+    <string name="btn_new">New</string>
+    <string name="new_novel_title">New article</string>
+    <string name="new_novel_confirm">This will clear the current content on the Home and Creation pages and return to Home for a new article. Continue?</string>
+    <string name="btn_continue_write">Continue</string>
+    <string name="btn_delete">Delete</string>
+    <string name="delete_confirm_novel">Delete novel %1$s? This cannot be undone.</string>
+    <string name="delete_confirm_chapter">Delete chapter “%1$s”? This cannot be undone.</string>
+    <string name="delete_hint">Tip: long-press a list item to delete (novel/chapter)</string>
+
+    <!-- Account -->
+    <string name="settings_section_account">Account</string>
+    <string name="btn_account_manage">Manage account / Sign in</string>
+    <string name="account_info_logged">Signed in: %1$s</string>
+    <string name="account_info_none">Not signed in. Tap to sign in or register.</string>
+    <string name="account_info_no_phone">Signed in: %1$s (phone not bound, please add)</string>
+    <string name="account_title">My Account</string>
+    <string name="account_not_login">Not signed in</string>
+    <string name="account_label">Account</string>
+    <string name="account_logged_as">Signed in: %1$s</string>
+    <string name="account_phone_label">Phone: %1$s</string>
+    <string name="account_phone_none">Not bound</string>
+    <string name="account_phone_hint">Phone (one account per number)</string>
+    <string name="account_bind_hint">Your account has no phone number yet. Please add one (each number can be bound only once).</string>
+    <string name="account_bind_btn">Bind phone</string>
+    <string name="account_bind_ok">Phone bound successfully</string>
+    <string name="account_bind_fail">Bind failed</string>
+    <string name="account_bind_prompt">Your account has no phone number, please add one</string>
+    <string name="account_refresh">Refresh account info</string>
+    <string name="account_logout">Sign out</string>
+    <string name="account_logout_confirm">Sign out of the current account?</string>
+    <string name="account_logged_out">Signed out</string>
+    <string name="account_login_section">Sign in</string>
+    <string name="account_user_hint">Username</string>
+    <string name="account_pass_hint">Password (at least 6 chars)</string>
+    <string name="account_login_btn">Sign in</string>
+    <string name="account_login_ok">Signed in</string>
+    <string name="account_login_fail">Sign-in failed</string>
+    <string name="account_logging_in">Signing in…</string>
+    <string name="account_register_section">Register a new account</string>
+    <string name="account_register_btn">Register &amp; sign in</string>
+    <string name="account_register_ok">Registered and signed in</string>
+    <string name="account_register_fail">Registration failed</string>
+    <string name="account_registering">Registering…</string>
+    <string name="account_captcha_loading">Loading captcha…</string>
+    <string name="account_captcha_failed">Failed to load captcha, tap “Refresh”</string>
+    <string name="account_captcha_refresh">Refresh</string>
+    <string name="account_captcha_hint">Enter the result</string>
+    <string name="account_need_user_pass">Please enter username and password</string>
+    <string name="account_need_phone">Please enter your phone number</string>
+    <string name="account_need_captcha">Please get and enter the captcha</string>
+    <string name="account_vip_active">VIP until %1$s</string>
+    <string name="account_vip_free">Current: not VIP (inactive or expired)</string>
+
+    <!-- Review record / polish -->
+    <string name="review_record_title">Review · %1$s</string>
+    <string name="btn_ai_revise">AI Repolish</string>
+    <string name="btn_view_chapter">View Chapter</string>
+    <string name="toast_revising">AI is polishing this chapter…</string>
+    <string name="revise_done">Polished</string>
+    <string name="support_baobeihuijia">Tip: If you see a lost or abducted child, call 110 immediately and contact the “Baby Come Home” public welfare site (www.baobeihuijia.com). Every share brings a child closer to home. Help the children!</string>
+
+    <!-- Youth Wen Shu · Public competition edition -->
+    <string name="btn_start_create">Start Writing</string>
+    <string name="hero_slogan">Green Hills · Living Heritage</string>
+    <string name="hero_desc">Write with AI, carry forward Chinese culture\nWrite the aspirations of youth, compose a new era</string>
+    <string name="settings_section_thanks">About &amp; Thanks</string>
+    <string name="btn_about_thanks">About &amp; Thanks</string>
+    <string name="about_thanks_title">About “Youth Wen Shu”</string>
+    <string name="about_thanks_message">This app was independently developed by a junior-high student for the “Guilin Youth Science &amp; Technology Innovation Competition”. It is a purely public-welfare AI writing aid for young people.\n\n“Study for the rise of China.”\n“A strong youth makes a strong nation.”\n\nMay every young person write with responsibility, light up dreams with technology, and forge ahead on the path of carrying forward Chinese culture.\n\nThanks: to mentors, family and every supporter; to all open-source communities and AI service providers.</string>
+    <string name="api_key_demo_note">Note: The competition demo edition includes a limited built-in quota, so you can try outline generation without any setup.</string>
+    <string name="demo_quota_left">Demo quota remaining: %1$d</string>
+    <string name="demo_quota_empty">Demo quota used up — please fill in your API Key to continue</string>
+    <string name="demo_outline_generating">Generating demo outline…</string>
+    <string name="settings_section_announcement">Announcements</string>
+    <string name="announcement_loading">Loading announcements…</string>
+    <string name="announcement_none">No announcements</string>
+    <string name="btn_view_announcements">View announcement history</string>
+    <string name="settings_section_devlog">Development Log</string>
+    <string name="btn_dev_log">View development log</string>
+    <string name="dev_log_content">Youth Wen Shu · Version names
+v1.0.0 "First Light"
+v3.5.x "Bamboo Foundation"
+v3.6.8 "Breakthrough" · v3.6.9 "Outline" · v3.6.10 "Restore"
+v3.6.11 "Ten Colors" · v3.6.12 "Page Turn" · v3.6.13 "Chapter Flow"
+v3.6.14 "Follow Finger" · v3.6.15 "Seamless" · v3.6.16 "Four Pages"
+v3.6.17 "Sound" · v3.6.18 "Swift" · v3.6.19 "Light Glass"
+v3.6.20 "Portrait" · v3.6.21 "Solidify" · v3.6.22 "Ink Gold"
+v3.6.23 "Music Rise" · v3.6.24 "Rivers and Mountains"
+
+v1.0.0 "First Light"
+· Youth Wen Shu released: classical green style and dark theme
+· Outline, chapter writing, AI review and polishing
+· Built-in demo quota, multi-model support with custom API Key
+· Local storage to protect your work
+
+v3.5.x "Bamboo Foundation"
+· Early interface and stability work for themes and reading mode
+
+v3.6.8 "Breakthrough"
+· Fixed TXT export, improved dialogs, notifications and crash logs
+
+v3.6.9 "Outline"
+· Outline generation now reads existing story and saves immediately
+
+v3.6.10 "Restore"
+· Fixed outline/settings being cleared when saving chapters
+· Restores the last work, chapters, outline and settings on restart
+
+v3.6.11 "Ten Colors"
+· Added preset themes and automatic status bar icon color
+
+v3.6.12 "Page Turn"
+· Added horizontal page turning and tilt animation
+
+v3.6.13 "Chapter Flow"
+· Continuous chapter reading, rebuilt reading layout and dialogs
+
+v3.6.14 "Follow Finger"
+· Four pages follow the finger while swiping
+
+v3.6.15 "Seamless"
+· Removed the black background during page transitions
+
+v3.6.16 "Four Pages"
+· Migrated Home, Library, Creation and Settings to one ViewPager2
+
+v3.6.17 "Sound"
+· Fixed library swipe gestures and unified sound effects
+
+v3.6.18 "Swift"
+· Fast long-distance page switching, smooth adjacent pages
+
+v3.6.19 "Light Glass"
+· Reduced expensive glass effects for a smoother Home page
+· Reworked the AI workbench and development log
+
+v3.6.20 "Portrait"
+· Locked the QR scanner to portrait and fixed an announcement crash
+
+v3.6.21 "Solidify"
+· Fixed context loss, same-title overwrite and review preservation
+· Encrypted API keys, improved GBK import and English UI
+
+v3.6.22 "Ink Gold"
+· Reorganized action buttons and unified dark theme colors
+· Added background music toggle and fixed theme refresh issues
+
+v3.6.23 "Music Rise"
+· Background music officially included and polished theme refresh
+
+v3.6.24 "Rivers and Mountains"
+· World map entry moved to the chapter list
+· Map marks its synced chapter and updates incrementally on the same terrain
+· Regenerate now keeps the terrain and only rebuilds events
+· Timeline version now reads the story world; story-to-world page removed
+· Event list no longer resets when selecting events
+· Deduplicated places and house owners
+· QR transfer now includes the world map
+· Cleaned decoding replacement characters
+· New article clears Home and Creation pages; major actions ask for confirmation
+· Fixed WebView compatibility and added map load retries
+
+——Study for the rise of China; a strong youth makes a strong nation.</string>
+    <!-- Added: keep English UI complete for newer features -->
+    <string name="chapter_count">Latest chapter: %s</string>
+    <string name="export_failed_title">Export failed</string>
+    <string name="export_by_picker">Export with system picker</string>
+    <string name="export_starting">Exporting TXT…</string>
+    <string name="open_library">Open library</string>
+    <string name="open_outline_page">Open outline page</string>
+    <string name="page_turn_hint">Swipe left/right to turn pages</string>
+    <string name="reading_mode_vertical">Vertical</string>
+    <string name="reading_mode_horizontal">Page flip</string>
+    <string name="reading_hint_vertical">Scroll to read</string>
+    <string name="reading_hint_horizontal">Page %1$d / %2$d · swipe to turn</string>
+    <string name="reading_loading">Formatting…</string>
+    <string name="reading_first_page">Already at the first page</string>
+    <string name="reading_last_page">Already at the last page</string>
+    <string name="tab_write">Write</string>
+    <string name="tab_factory">AI Factory</string>
+    <string name="workbench_subtitle">Four AI tools · one tap away</string>
+    <string name="wb_outline_desc">Plan the main plot and generate a chapter outline</string>
+    <string name="wb_chat_desc">Chat to continue, polish or rewrite a chapter</string>
+    <string name="wb_review_desc">Score each chapter and get actionable advice</string>
+    <string name="wb_batch_desc">Generate multiple chapters while keeping continuity</string>
+    <string name="theme_bamboo">Bamboo</string>
+    <string name="theme_ocean">Ocean</string>
+    <string name="theme_sakura">Sakura</string>
+    <string name="theme_forest">Forest</string>
+    <string name="theme_violet">Violet</string>
+    <string name="theme_warm">Warm</string>
+    <string name="theme_paper">Paper</string>
+    <string name="settings_api_key_hint">sk-…</string>
+    <string name="settings_model_hint">deepseek-chat</string>
+    <string name="model_options">deepseek-chat|deepseek-reasoner|deepseek-coder|deepseek-v4-flash|deepseek-v4|Custom…</string>
+    <string name="vip_connected">Connected to server</string>
+
+    <!-- Local network sharing -->
+    <string name="lan_share">LAN share</string>
+    <string name="lan_share_title">LAN share %1$s</string>
+    <string name="lan_share_tip">Ask the other phone to join the same Wi-Fi and scan the QR code. If Youth Wen Shu is installed it imports automatically, including the world map when available. Otherwise open the link in a browser to download the TXT.</string>
+    <string name="lan_share_empty">This book has no content to share yet</string>
+    <string name="lan_share_failed">LAN share failed: %1$s</string>
+    <string name="lan_scan">Scan</string>
+    <string name="lan_scan_camera">Open camera to scan</string>
+    <string name="lan_scan_manual">Enter link manually</string>
+    <string name="lan_scan_manual_hint">Paste a share link, e.g. http://192.168.1.5:8756/novel.txt</string>
+    <string name="lan_scan_camera_failed">Camera failed: %1$s</string>
+    <string name="lan_scan_open_settings">Open settings to grant permission</string>
+    <string name="lan_scan_prompt">Aim at the QR code to import into the library</string>
+    <string name="lan_scan_no_camera">Camera permission not granted</string>
+    <string name="lan_scan_bad">Not a valid Youth Wen Shu share code</string>
+    <string name="lan_import_title">LAN import</string>
+    <string name="lan_importing">Receiving “%1$s”…</string>
+    <string name="lan_importing_world">Receiving “%1$s” and its world map…</string>
+    <string name="lan_import_done">Imported “%1$s” into the library</string>
+    <string name="lan_import_done_world">Imported “%1$s” and its world map</string>
+    <string name="lan_import_world_failed">“%1$s” was imported, but the world map failed: %2$s</string>
+    <string name="lan_import_failed">Import failed: %1$s</string>
+    <string name="lan_import_bad">Invalid share link</string>
+
+    <!-- Notifications -->
+    <string name="notification_channel_id">novelcraft_writer_notify</string>
+    <string name="notification_channel_name">Youth Wen Shu notifications</string>
+    <string name="notification_channel_desc">AI writing progress and completion alerts</string>
+    <string name="notification_generating_title">Youth Wen Shu</string>
+    <string name="notification_generating_content">Generating your novel, please wait…</string>
+    <string name="notification_done_title">Generation complete</string>
+    <string name="notification_done_content">Your novel is ready. Tap to view.</string>
+    <string name="notification_reviewing_title">Youth Wen Shu</string>
+    <string name="notification_reviewing_content">AI is reviewing your novel, please wait…</string>
+</resources>

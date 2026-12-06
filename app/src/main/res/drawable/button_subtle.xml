@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.novelcraft.writer.glass.LiquidGlassDrawable xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:glassRadius="20dp"
+    app:glassTintAlpha="0.42"
+    app:glassRefractionHeight="16dp"
+    app:glassRefractionAmount="12dp"
+    app:glassHighlight="0.65"
+    app:glassSheen="0.12"
+    app:glassChromatic="true" />

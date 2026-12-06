@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05080d" />
+    <meta
+      name="description"
+      content="Aurora3D 世界地图与事件可视化：程序化地形、时间轴事件与相机定位。"
+    />
+    <title>World Atlas — Aurora3D</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./world.css" />
+    <script>
+      (function () {
+        if (typeof Element === 'undefined') return;
+        if (!Element.prototype.replaceChildren) {
+          Element.prototype.replaceChildren = function () {
+            while (this.firstChild) this.removeChild(this.firstChild);
+            for (var i = 0; i < arguments.length; i++) this.appendChild(arguments[i]);
+          };
+        }
+        if (!Element.prototype.append) {
+          Element.prototype.append = function () {
+            for (var i = 0; i < arguments.length; i++) {
+              var node = arguments[i];
+              this.appendChild(typeof node === 'string' ? document.createTextNode(node) : node);
+            }
+          };
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="viewport" aria-label="Aurora3D 世界地图场景"></canvas>
+      <div class="screen-shade" aria-hidden="true"></div>
+      <div class="world-labels" id="world-labels" aria-hidden="true"></div>
+
+      <section class="world-story hud" id="world-story" aria-label="世界剧情">
+        <p class="world-story-kicker"><span>Story</span><i></i><span>World</span></p>
+        <h2 id="world-story-title">山海纪元</h2>
+        <p id="world-story-text">少年自青石城出发，沿北岭矿脉与长河渡口一路向西。</p>
+      </section>
+
+      <header class="brand hud">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <defs>
+            <linearGradient id="brand-gradient" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#6df5d4" />
+              <stop offset="1" stop-color="#ffb27a" />
+            </linearGradient>
+          </defs>
+          <path d="M16 3.5 28 16 16 28.5 4 16Z" fill="none" stroke="url(#brand-gradient)" stroke-width="1.1" />
+          <path d="m16 9.5 6.2 6.5-6.2 6.5-6.2-6.5Z" fill="none" stroke="url(#brand-gradient)" stroke-width="1.1" opacity=".55" />
+          <circle cx="16" cy="16" r="1.4" fill="#6df5d4" />
+        </svg>
+        <div class="brand-text">
+          <p class="brand-name">WORLD<span>ATLAS</span></p>
+          <p class="brand-kicker">Terrain · Events · Timeline</p>
+        </div>
+      </header>
+
+      <aside class="world-panel hud" aria-label="世界地图时间轴">
+        <span class="world-collapsed-label">世界地图</span>
+        <button class="world-collapse" id="world-collapse" type="button" aria-label="收起面板" aria-expanded="true">⌃</button>
+        <div class="world-panel-head">
+          <p class="world-kicker"><span>World Map</span><i></i><span>Timeline</span></p>
+          <h1 id="world-panel-title">世界地图</h1>
+          <p class="world-subtitle" id="world-subtitle">拖动时间轴查看事件；点击事件或地图上的光点，镜头会平滑定位。</p>
+        </div>
+
+        <div class="world-timeline">
+          <div class="world-timeline-head">
+            <span id="world-time-label">T+100 / T+100</span>
+            <span id="world-event-count">可见 10 / 10 个事件</span>
+          </div>
+          <input
+            id="world-time"
+            type="range"
+            min="0"
+            max="100"
+            value="100"
+            step="1"
+            aria-label="时间轴"
+          />
+          <div class="world-timeline-foot">
+            <span>过去</span>
+            <span>现在</span>
+            <span>未来</span>
+          </div>
+        </div>
+
+        <div class="world-events" id="world-events" aria-live="polite"></div>
+
+        <div class="world-panel-actions">
+          <button class="world-action" id="world-reset" type="button">重置视角</button>
+          <a class="world-action is-ghost" href="./world-loader.html">AI JSON 世界</a>
+          <a class="world-action is-ghost" href="./index.html">引擎演示</a>
+        </div>
+      </aside>
+
+      <div class="world-hint hud" aria-hidden="true">
+        <span><kbd>拖动</kbd> 旋转</span>
+        <span><kbd>滚轮</kbd> 缩放</span>
+        <span><kbd>点击光点</kbd> 定位事件</span>
+      </div>
+
+      <div class="loading" id="loading">
+        <div class="loader-inner">
+          <div class="loader-mark">
+            <span></span><span></span>
+          </div>
+          <p class="loader-name">WORLD<span>ATLAS</span></p>
+          <div class="loader-track"><i></i></div>
+          <p class="loader-copy">正在生成世界地图…</p>
+        </div>
+      </div>
+
+      <div class="error-panel" id="error-panel" hidden>
+        <p class="kicker"><span>World</span><i></i><span>Error</span></p>
+        <h2>地图加载失败</h2>
+        <p id="error-message">当前环境无法创建 WebGL2 上下文。</p>
+        <p class="error-hint">请使用支持 WebGL2 的最新版浏览器。</p>
+      </div>
+
+      <noscript>
+        <div class="noscript">此演示需要启用 JavaScript。</div>
+      </noscript>
+    </main>
+
+    <script type="module" src="./src/world/worldMain.js"></script>
+  </body>
+</html>

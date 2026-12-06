@@ -1,0 +1,27 @@
+# Android / Gradle
+.gradle/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Local machine config (SDK path etc.)
+local.properties
+
+# 签名密钥与密码（严禁提交）
+keystore.properties
+keystore/
+*.jks
+*.keystore
+
+# OS
+.DS_Store
+Thumbs.db
